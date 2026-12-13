@@ -782,7 +782,7 @@
   <div class="dates">January 14&ndash;18, 2027</div>
   <div class="countdown-pill" id="countdown-pill"></div>
   <div class="callout">
-    Everything's booked — golf, whale watching, every dinner and nightcap. Tap into each day below for the full plan, and tap any photo to read the full details.
+    Golf's booked and the dinners are coming together — Quivira Friday, a low-key town day Saturday, Solmar Sunday. Tap into each day below for the full plan, and tap any photo to read the full details.
   </div>
 </div>
 
@@ -987,9 +987,9 @@ const TRIP_DATA = {
     { name: "Quivira Golf Club", note: "Right next door to Pacifica — the Jack Nicklaus course we're playing Friday morning." },
     { name: "Solmar Golf Links", note: "A Greg Norman course further down the coast — where we're playing Sunday morning." },
     { name: "Pueblo Bonito Sunset Beach", note: "Pacifica's sister resort a few minutes up the coast, reachable by a quick shuttle — home to La Frida." },
-    { name: "Cabo San Lucas Marina & Downtown", note: "Boats, shops, and restaurants on the Sea of Cortez side — where our whale-watching tour departs from." },
-    { name: "El Arco (The Arch)", note: "Cabo's iconic rock arch, right where the Pacific meets the Sea of Cortez — we'll pass it by boat Saturday." },
-    { name: "Medano Beach", note: "The main swimmable beach in town, lined with beach clubs — lunch at Mango Deck Saturday afternoon." },
+    { name: "Cabo San Lucas Marina & Downtown", note: "Boats, shops, and restaurants on the Sea of Cortez side — Saturday's town day." },
+    { name: "El Arco (The Arch)", note: "Cabo's iconic rock arch, right where the Pacific meets the Sea of Cortez — best seen from the marina boardwalk Saturday." },
+    { name: "Medano Beach", note: "The main swimmable beach in town, lined with beach clubs — a drink at Mango Deck Saturday afternoon." },
     { name: "San José del Cabo Airport (SJD)", note: "Where we fly in and out — roughly a 45-minute drive from Pacifica." }
   ],
 
@@ -1001,10 +1001,10 @@ const TRIP_DATA = {
   // the return trip can likely just be an Uber from wherever we end up.
   transportToCoordinate: [
     { name: "Fri — Pacifica → Quivira, ~7:20 AM", note: "For the golf tee time. Quivira is Pueblo Bonito's own course, so this may already be an automatic resort shuttle — confirm with the concierge rather than assume it'll show up." },
-    { name: "Sat — Pacifica → Marina, ~7:25 AM", note: "For the whale watching tour. The return trip after lunch and beach time at Medano can likely just be an Uber — it's a public area, and Uber can drop off back at Pacifica even though it can't pick up there." },
+    { name: "Sat — Pacifica → Downtown/Marina, late morning", note: "For the town day. The return trip after lunch and Medano Beach can likely just be an Uber — it's a public area, and Uber can drop off back at Pacifica even though it can't pick up there." },
     { name: "Sat — Pacifica → Quivira, ~5:45 PM", note: "For the 6 PM happy hour at The After, through Quivira Steakhouse dinner and the optional nightcap — a separate trip from Friday's golf shuttle. The late return can be an Uber back to Pacifica." },
     { name: "Sun — Pacifica → Solmar Golf Links, ~7:00 AM", note: "For the tee time. Solmar isn't a Pueblo Bonito property, so this isn't an automatic resort shuttle — worth confirming whether Uber can even reach the clubhouse gate, since golf resorts sometimes restrict pickups the same way Pacifica does." },
-    { name: "Sun — Pacifica → Sunset Monalisa, evening", note: "About 25–30 minutes each way for dinner. The return should be fine as an Uber — it's a standalone restaurant, not a gated resort — but the outbound leg still needs arranging since Uber won't pick up inside Pacifica's gates." }
+    { name: "Sun — Pacifica → Sunset Beach, evening (if La Frida)", note: "Sunday dinner is La Frida at sister resort Sunset Beach or Siempre on property — still deciding. La Frida is a 5-minute free resort shuttle; Siempre needs no ride at all." }
   ],
 
   days: [
@@ -1105,7 +1105,8 @@ const TRIP_DATA = {
         {
           time: "8:00 AM",
           title: "Tee Time — Quivira",
-          desc: "Jack Nicklaus's Signature design carved into the cliffs above the Pacific — several holes play right along the edge of the bluff, with the ocean in view almost the entire round.",
+          desc: "Jack Nicklaus's Signature design carved into the cliffs above the Pacific — several holes play right along the edge of the bluff, with the ocean in view almost the entire round. Both playing 18 holes.",
+          meta: "Confirmed in the Pueblo Bonito app · Fri 8:00 AM · 2 players",
           video: PB.quiviraVideo,
           fallback: "quivira-golf-course-cliffside",
           link: { label: "Course info ↗", url: "https://www.quiviraloscabos.com/golf" },
@@ -1164,42 +1165,36 @@ const TRIP_DATA = {
       tabLabel: "Sat",
       tabDate: "1/16",
       dateISO: "2027-01-16",
-      title: "Whales & Medano Beach",
+      title: "Town Day & Medano Beach",
       dateLabel: "Saturday, January 16",
-      intro: "A morning on the water, an afternoon on the sand, and steak with the game on.",
+      intro: "A low-key morning, galleries and tacos in town, then steak with the game on.",
       stops: [
         {
-          time: "~7:25 AM",
-          title: "Car to the Marina",
-          desc: "A car takes us over to the Cabo San Lucas Marina, on the Sea of Cortez side of the peninsula — a different world from the quiet Pacific side we've been on."
+          time: "Morning",
+          title: "Lazy Morning at Pacifica",
+          desc: "No alarm today — pool time and a slow breakfast, then head into town late morning whenever we're ready.",
+          image: PB.poolBeach,
+          fallback: "resort-pool-morning"
         },
         {
-          time: "8:00–10:30 AM",
-          title: "Whale Watching Tour — Whale Watch Cabo",
-          desc: "A biologist-led Zodiac Adventure tour. January is peak season for humpback and gray whales migrating through these waters, and the small inflatable boat gets closer to the action than the big tour boats. Meet at their office in Plaza Bonita, behind Starbucks.",
-          meta: "Confirmed · Booking #LLBP-200926",
-          image: PB.whaleWatchingArch,
-          fallback: "whale-watching-cabo",
-          link: { label: "Tour info ↗", url: "https://whalewatchcabo.com/" }
-        },
-        {
-          time: "~11:00 AM–12:30 PM",
-          title: "Marina & Downtown Cabo",
-          desc: "A walk through the marina and downtown — shops, galleries, and the classic view of the boats lined up against the water.",
+          time: "Late morning",
+          title: "Downtown Cabo San Lucas",
+          desc: "Plaza Amelia Wilkes and the San Lucas church, Cobalto Pottery, and the Héctor Estrada gallery (open 10 to 3 on Saturdays), then the marina boardwalk and Luxury Avenue's tequila shops.",
           image: PB.marina,
           fallback: "cabo-marina-downtown"
         },
         {
-          time: "~12:30–2:00 PM",
-          title: "Lunch & Beach Time",
-          desc: "Lunch at Mango Deck — Cabo's classic high-energy beach club right on Medano Beach, with music, drinks, and chairs in the sand. Taboo or Corazón are nearby if we'd rather keep it calmer.",
-          image: PB.medano,
-          fallback: "medano-beach-cabo"
+          time: "12:30 PM",
+          title: "Lunch: Los de Abajo Taquería",
+          desc: "Kevin's pick in town — opens 12:30 on Saturdays and takes reservations.",
+          meta: "Reservation to confirm"
         },
         {
-          time: "Whenever",
-          title: "Head Back & Freshen Up",
-          desc: "Loose the rest of the afternoon — head back to Pacifica whenever we're ready."
+          time: "Afternoon",
+          title: "Medano Beach",
+          desc: "About a 25-minute boardwalk walk from lunch to Mango Deck on Medano Beach for a drink with our feet in the sand, then an Uber back to Pacifica.",
+          image: PB.medano,
+          fallback: "medano-beach-cabo"
         },
         {
           time: "4:00–5:00 PM",
@@ -1246,7 +1241,7 @@ const TRIP_DATA = {
       dateISO: "2027-01-17",
       title: "Golf at Solmar",
       dateLabel: "Sunday, January 17",
-      intro: "An early tee time further down the coast, then pool time and dinner off property.",
+      intro: "An early tee time further down the coast, then pool time and a sunset dinner close to home.",
       stops: [
         {
           time: "~7:00 AM",
@@ -1277,12 +1272,12 @@ const TRIP_DATA = {
         },
         {
           time: "Evening",
-          title: "Dinner: Sunset Monalisa",
-          desc: "Off property, about 25–30 minutes away — a cliffside restaurant famous for its sunset views over the arch. Smart casual, and worth booking the ocean terrace specifically.",
-          image: PB.sunsetMonalisa,
-          fallback: "cliffside-sunset-restaurant",
-          tag: "Off property",
-          link: { label: "Reservations ↗", url: "https://sunsetmonalisa.com/" }
+          title: "Dinner: La Frida or Siempre",
+          desc: "Still deciding: La Frida at sister resort Sunset Beach (5-minute free shuttle, opens 5:30 before sunset, about 800 MXN / $45 per person surcharge, reservation needed) or Siempre on property (no surcharge, opens 6). Sunset Monalisa is dropped — 30 minutes each way is too much after golf.",
+          image: PB.laFrida,
+          fallback: "sister-resort-restaurant",
+          tag: "Deciding",
+          link: { label: "La Frida info ↗", url: "https://www.pueblobonito.com/resorts/sunset-beach/pueblo-bonito-sunset-beach-restaurants" }
         }
       ]
     },
