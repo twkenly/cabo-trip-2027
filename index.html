@@ -766,7 +766,13 @@
     align-items: center;
     justify-content: center;
   }
+.walk-map-details{margin:18px 0;border:1px solid var(--hairline);border-radius:16px;background:var(--white);overflow:hidden}
+.walk-map-details summary{cursor:pointer;padding:16px 18px;font-weight:600;color:var(--pacific)}
+#downtown-walk-map{height:460px;width:100%}
+.walk-map-note{padding:12px 18px;color:var(--muted);font-size:14px}
+.route-pin{background:var(--pacific);color:#fff;border:2px solid #fff;border-radius:50%;width:28px;height:28px;line-height:24px;text-align:center;font-weight:700;box-shadow:0 1px 5px rgba(0,0,0,.35)}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
 
@@ -834,34 +840,6 @@
 </section>
 
 <main class="day-panels" id="day-panels"></main>
-
-<section class="section" id="downtown-walk">
-  <div class="section-header">
-    <div class="section-eyebrow">Saturday, January 16</div>
-    <h2 class="section-title">Downtown Walk</h2>
-    <hr class="rule-gold">
-  </div>
-  <p class="section-intro">Ride drops us at Plaza Amelia Wilkes late morning. Plaza and San Lucas church, Héctor Estrada gallery (Saturday 10 to 3), Cobalto Pottery, then about a 15-minute walk north to Los de Abajo for 12:30 lunch. About 1.3 miles total, easy pace. Uber back after lunch, or Medano Beach if energy and the NFL window allow.</p>
-  <div class="map-wrap" style="background:var(--white);border:1px solid var(--hairline);border-radius:16px;padding:12px">
-  <svg viewBox="0 0 640 560" style="width:100%;height:auto;display:block" role="img" aria-label="Route map from Plaza Amelia Wilkes to Los de Abajo">
-  <rect x="0" y="0" width="640" height="560" rx="12" fill="#EFE4D2"/>
-  <text x="590" y="34" font-size="13" fill="#4A5A5E">N ↑</text>
-  <path d="M285 452 L285 475 L183 475 L183 444 L285 444 L393 444 L393 436 L393 94 L343 94" fill="none" stroke="#C2603C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 10"/>
-  <g font-size="12" fill="#4A5A5E"><text x="402" y="285" transform="rotate(-90 402 285)">north to lunch · ~15 min</text><text x="455" y="520">Marina →</text><text x="40" y="520">← Pacifica ride in</text></g>
-  <g font-family="Jost,system-ui,sans-serif">
-  <circle cx="285" cy="452" r="15" fill="#0E3A45"/><text x="285" y="457" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">1</text>
-  <text x="310" y="448" font-size="15" font-weight="700" fill="#1C2B2F">Plaza Amelia Wilkes</text><text x="310" y="466" font-size="12" fill="#4A5A5E">drop-off · Madero / Hidalgo</text>
-  <circle cx="285" cy="475" r="15" fill="#0E3A45"/><text x="285" y="480" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">2</text>
-  <text x="262" y="500" text-anchor="end" font-size="14" font-weight="700" fill="#1C2B2F">San Lucas Church</text>
-  <circle cx="183" cy="444" r="15" fill="#0E3A45"/><text x="183" y="449" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">3</text>
-  <text x="183" y="418" text-anchor="middle" font-size="14" font-weight="700" fill="#1C2B2F">Héctor Estrada</text><text x="183" y="434" text-anchor="middle" font-size="11" fill="#4A5A5E">gallery · Sat 10–3</text>
-  <circle cx="393" cy="436" r="15" fill="#0E3A45"/><text x="393" y="441" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">4</text>
-  <text x="418" y="430" font-size="14" font-weight="700" fill="#1C2B2F">Cobalto Pottery</text><text x="418" y="447" font-size="11" fill="#4A5A5E">Plaza Alamar</text>
-  <circle cx="343" cy="94" r="16" fill="#C2603C"/><text x="343" y="99" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">5</text>
-  <text x="368" y="90" font-size="15" font-weight="700" fill="#1C2B2F">Los de Abajo</text><text x="368" y="108" font-size="12" fill="#4A5A5E">lunch 12:30 PM</text>
-  </g></svg>
-  </div>
-</section>
 
 <section class="section" id="transport-section">
   <div class="section-header">
@@ -1155,9 +1133,9 @@ const TRIP_DATA = {
           fallback: "golf-clubhouse-lunch"
         },
         {
-          time: "from ~2:30 PM",
-          title: "Pool Recovery",
-          desc: "Swim-up drinks at Aire/Aquabar — float in the pool and order without ever getting out.",
+          time: "2:00–5:00 PM",
+          title: "Annual Planning by the Pool",
+          desc: "Three protected hours with no other plan: a shaded, quiet poolside spot after golf and lunch for our annual planning session, with swim and snack breaks at Aire/Aquabar whenever we want them.",
           image: PB.aireAquabar,
           fallback: "swim-up-pool-bar"
         },
@@ -1180,7 +1158,7 @@ const TRIP_DATA = {
         {
           time: "Nightcap",
           title: "Nightcap: Refresca Tequila Bar",
-          desc: "A dedicated tequila & mezcal bar on property at Pacifica — an extensive agave-spirits list and tasting flights, same spot as Saturday's tasting if we want to go back for more.",
+          desc: "A dedicated tequila & mezcal bar on property at Pacifica — an extensive agave-spirits list and tasting flights, a nightcap if we still have energy after dinner.",
           image: PB.refresca,
           fallback: "tequila-mezcal-bar",
           link: { label: "Menu & info ↗", url: "https://www.pueblobonito.com/resorts/pacifica/pueblo-bonito-pacifica-restaurants" }
@@ -1707,7 +1685,47 @@ function renderDay(day){
   day.stops.forEach(stop => timeline.appendChild(stopElement(stop, day.dateISO)));
   panel.appendChild(timeline);
 
+  if (day.id === "sat") {
+    const details = document.createElement("details");
+    details.className = "walk-map-details";
+    details.innerHTML = '<summary>Downtown walking route map</summary>' +
+      '<div id="downtown-walk-map"></div>' +
+      '<div class="walk-map-note">1 Plaza Amelia Wilkes drop-off → 2 San Lucas Church → 3 Héctor Estrada Gallery → 4 Cobalto Pottery → 5 Los de Abajo for 12:30 PM lunch. About 1.3 miles total; the last leg north is roughly 15 minutes.</div>';
+    panel.appendChild(details);
+    details.addEventListener("toggle", () => { if (details.open) initDowntownWalkMap(); });
+  }
+
   return panel;
+}
+
+
+let downtownWalkMap = null;
+function initDowntownWalkMap(){
+  if (downtownWalkMap || typeof L === "undefined") return;
+  const stops = [
+    [22.882457,-109.914352,"1 · Plaza Amelia Wilkes (drop-off)"],
+    [22.881833,-109.914350,"2 · San Lucas Church"],
+    [22.882680,-109.915366,"3 · Héctor Estrada Gallery"],
+    [22.882927,-109.913268,"4 · Cobalto Pottery"],
+    [22.892413,-109.913766,"5 · Los de Abajo Taquería"]
+  ];
+  downtownWalkMap = L.map("downtown-walk-map", {scrollWheelZoom:false});
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(downtownWalkMap);
+  const route = [
+    [22.882457,-109.914352],[22.881833,-109.914350],[22.881900,-109.915300],
+    [22.882680,-109.915366],[22.882700,-109.914350],[22.882927,-109.913268],
+    [22.884500,-109.913300],[22.887000,-109.913500],[22.890000,-109.913700],
+    [22.892413,-109.913766]
+  ];
+  L.polyline(route, {color:"#C2603C", weight:5, opacity:.95, dashArray:"2 8", lineCap:"round"}).addTo(downtownWalkMap);
+  stops.forEach((stop,i) => {
+    L.marker([stop[0],stop[1]], {icon:L.divIcon({className:"", html:'<div class="route-pin">'+(i+1)+'</div>', iconSize:[28,28], iconAnchor:[14,14]})})
+      .addTo(downtownWalkMap).bindPopup(stop[2]);
+  });
+  downtownWalkMap.fitBounds(L.latLngBounds(stops.map(s=>[s[0],s[1]])), {padding:[35,35]});
 }
 
 function renderAllDays(){
@@ -1773,5 +1791,6 @@ function init(){
 
 document.addEventListener("DOMContentLoaded", init);
 </script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </body>
 </html>
