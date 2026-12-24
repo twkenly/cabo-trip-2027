@@ -1004,7 +1004,7 @@ const TRIP_DATA = {
     { name: "Sat — Pacifica → Downtown/Marina, late morning", note: "For the town day. The return trip after lunch and Medano Beach can likely just be an Uber — it's a public area, and Uber can drop off back at Pacifica even though it can't pick up there." },
     { name: "Sat — Pacifica → Quivira, ~5:45 PM", note: "For the 6 PM happy hour at The After, through Quivira Steakhouse dinner and the optional nightcap — a separate trip from Friday's golf shuttle. The late return can be an Uber back to Pacifica." },
     { name: "Sun — Pacifica → Solmar Golf Links, ~7:00 AM", note: "For the tee time. Solmar isn't a Pueblo Bonito property, so this isn't an automatic resort shuttle — worth confirming whether Uber can even reach the clubhouse gate, since golf resorts sometimes restrict pickups the same way Pacifica does." },
-    { name: "Sun — Pacifica → Sunset Beach, evening (if La Frida)", note: "Sunday dinner is La Frida at sister resort Sunset Beach or Siempre on property — still deciding. La Frida is a 5-minute free resort shuttle; Siempre needs no ride at all." }
+    { name: "Sun — Pacifica → AlCielo (Waldorf Pedregal), ~5:05 PM", note: "For the 5:30 PM sunset reservation at AlCielo, about a 17-minute drive. Arrange the outbound ride with the concierge; return that evening too." }
   ],
 
   days: [
@@ -1272,12 +1272,11 @@ const TRIP_DATA = {
         },
         {
           time: "Evening",
-          title: "Dinner: La Frida or Siempre",
-          desc: "Still deciding: La Frida at sister resort Sunset Beach (5-minute free shuttle, opens 5:30 before sunset, about 800 MXN / $45 per person surcharge, reservation needed) or Siempre on property (no surcharge, opens 6). Sunset Monalisa is dropped — 30 minutes each way is too much after golf.",
-          image: PB.laFrida,
-          fallback: "sister-resort-restaurant",
-          tag: "Deciding",
-          link: { label: "La Frida info ↗", url: "https://www.pueblobonito.com/resorts/sunset-beach/pueblo-bonito-sunset-beach-restaurants" }
+          title: "Sunset at AlCielo",
+          desc: "Booked: 5:30 PM reservation for 2 at AlCielo, the mountaintop bar at Waldorf Astoria Los Cabos Pedregal — Kevin's pick. Sunset is 5:56 PM; leave Pacifica around 5:05 PM for the 17-minute drive. Tapas and cocktails with Pacific and Sea of Cortez views. Siempre on property is the fallback if golf wipes us out.",
+          fallback: "mountaintop-sunset-bar",
+          tag: "Booked",
+          link: { label: "AlCielo info ↗", url: "https://www.waldorfastorialoscabospedregal.com/culinary/alcielo/" }
         }
       ]
     },
