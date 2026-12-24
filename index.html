@@ -1000,10 +1000,10 @@ const TRIP_DATA = {
   // — so the outbound leg from Pacifica needs a real ride arranged, while
   // the return trip can likely just be an Uber from wherever we end up.
   transportToCoordinate: [
-    { name: "Fri — Pacifica → Quivira, ~7:20 AM", note: "For the golf tee time. Quivira is Pueblo Bonito's own course, so this may already be an automatic resort shuttle — confirm with the concierge rather than assume it'll show up." },
-    { name: "Sat — Pacifica → Downtown/Marina, late morning", note: "For the town day. The return trip after lunch and Medano Beach can likely just be an Uber — it's a public area, and Uber can drop off back at Pacifica even though it can't pick up there." },
+    { name: "Fri — Pacifica → Quivira, ~7:05 AM", note: "Arrive about 7:15 AM, 45 minutes before the 8:00 tee time, for warm-up, putting, coffee and a look around. Quivira is a roughly 5-minute shuttle from Pacifica — confirm the shuttle with the concierge rather than assume it'll show up." },
+    { name: "Sat — Pacifica → Plaza Amelia Wilkes, late morning", note: "Drop at Plaza Amelia Wilkes (Francisco I. Madero / Miguel Hidalgo, Centro). Walk the plaza and church, Cobalto Pottery and the Héctor Estrada gallery, then about 15 minutes north to Los de Abajo for 12:30 lunch. Uber back to Pacifica after lunch or Medano Beach." },
     { name: "Sat — Pacifica → Quivira, ~5:45 PM", note: "For the 6 PM happy hour at The After, through Quivira Steakhouse dinner and the optional nightcap — a separate trip from Friday's golf shuttle. The late return can be an Uber back to Pacifica." },
-    { name: "Sun — Pacifica → Solmar Golf Links, ~7:00 AM", note: "For the tee time. Solmar isn't a Pueblo Bonito property, so this isn't an automatic resort shuttle — worth confirming whether Uber can even reach the clubhouse gate, since golf resorts sometimes restrict pickups the same way Pacifica does." },
+    { name: "Sun — Pacifica → Solmar Golf Links, ~6:45 AM", note: "Arrive about 7:05 AM, 45+ minutes before the 7:52 tee time. Roughly a 20-minute drive; Solmar isn't a Pueblo Bonito property, so arrange the outbound ride with the concierge." },
     { name: "Sun — Pacifica → AlCielo (Waldorf Pedregal), ~5:05 PM", note: "For the 5:30 PM sunset reservation at AlCielo, about a 17-minute drive. Arrange the outbound ride with the concierge; return that evening too." }
   ],
 
@@ -1086,19 +1086,19 @@ const TRIP_DATA = {
       intro: "An early tee time at one of Cabo's most dramatic courses, then pool time and an open dinner choice.",
       stops: [
         {
-          time: "~7:20 AM",
+          time: "~7:05 AM",
           title: "Depart for Quivira",
-          desc: "Quivira is just up the coast from Pacifica — a quick ride over to the clubhouse."
+          desc: "About a 5-minute shuttle — arrive around 7:15 AM, 45 minutes before the tee time, to warm up, putt, grab coffee and explore the clubhouse."
         },
         {
-          time: "~7:35 AM",
+          time: "~7:15 AM",
           title: "Coffee at the Market",
           desc: "A coffee and a light bite at The Market at Quivira before warm-up.",
           image: PB.quiviraMarket,
           fallback: "golf-market-coffee"
         },
         {
-          time: "7:50–8:00 AM",
+          time: "7:15–7:50 AM",
           title: "Check In & Warm Up",
           desc: "Bag drop, scorecards, and a bucket on the driving range before we head to the first tee."
         },
@@ -1179,7 +1179,7 @@ const TRIP_DATA = {
         {
           time: "Late morning",
           title: "Downtown Cabo San Lucas",
-          desc: "Plaza Amelia Wilkes and the San Lucas church, Cobalto Pottery, and the Héctor Estrada gallery (open 10 to 3 on Saturdays), then the marina boardwalk and Luxury Avenue's tequila shops.",
+          desc: "Ride drops us at Plaza Amelia Wilkes (Madero / Hidalgo). Plaza and San Lucas church, Cobalto Pottery around the corner on Madero, Héctor Estrada gallery nearby (open 10 to 3 Saturdays), then a roughly 15-minute walk north to lunch. Marina boardwalk only if energy allows.",
           image: PB.marina,
           fallback: "cabo-marina-downtown"
         },
@@ -1197,18 +1197,9 @@ const TRIP_DATA = {
           fallback: "medano-beach-cabo"
         },
         {
-          time: "4:00–5:00 PM",
-          title: "Tequila & Mezcal Tasting",
-          desc: "A guided tasting flight at Refresca Bar, on property at Pacifica — a rundown of the difference between tequila and mezcal and a chance to try several styles side by side.",
-          meta: "500 MXN/person · all-inclusive",
-          image: PB.refresca,
-          fallback: "tequila-mezcal-tasting-bar",
-          link: { label: "Menu & info ↗", url: "https://www.pueblobonito.com/resorts/pacifica/pueblo-bonito-pacifica-restaurants" }
-        },
-        {
-          time: "6:00 PM",
-          title: "Happy Hour: The After",
-          desc: "Over to Quivira's sports bar — ten TVs, satellite sports, classic American pub fare with a Mexican twist. NFL Wildcard Weekend games will be on, so this is the spot for kickoff before dinner.",
+          time: "Afternoon / 6:00 PM",
+          title: "NFL Wild Card: The After",
+          desc: "NFL Wild Card Saturday: kickoffs 2:30 PM and 6:00 PM Cabo time. If our game is the early one, head back after lunch and watch at The After; if it is the 6:00 PM game, dinner may pivot here for the TVs, or earlier/later. Otherwise happy hour before steakhouse dinner.",
           image: PB.theAfter,
           fallback: "sports-bar-tvs",
           link: { label: "Menu & info ↗", url: "https://www.quiviraloscabos.com/blog/the-after-at-quivira-cabos-top-sports-bar" }
@@ -1244,9 +1235,9 @@ const TRIP_DATA = {
       intro: "An early tee time further down the coast, then pool time and a sunset dinner close to home.",
       stops: [
         {
-          time: "~7:00 AM",
+          time: "~6:45 AM",
           title: "Depart for Solmar Golf Links",
-          desc: "About a 20–25 minute drive down the coast — a different stretch of Pacific coastline from Quivira."
+          desc: "About a 20-minute drive — arrive around 7:05 AM, 45+ minutes before the 7:52 tee time, for warm-up and putting."
         },
         {
           time: "7:52 AM",
@@ -1266,7 +1257,7 @@ const TRIP_DATA = {
         {
           time: "Afternoon",
           title: "Pool & Beach at Pacifica",
-          desc: "Back to the adults-only side of the resort — should stay quieter than the main pool.",
+          desc: "Pool time, with NFL Wild Card Sunday kickoffs at 11:00 AM, 2:30 PM and 6:15 PM Cabo time. If our game is the 2:30 window, watch the first half and still leave 5:05 for AlCielo; a 6:15 kickoff would mean rethinking the sunset plan.",
           image: PB.poolBeach,
           fallback: "adults-only-resort-pool"
         },
