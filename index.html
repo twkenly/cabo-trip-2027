@@ -1143,24 +1143,24 @@ const TRIP_DATA = {
           fallback: "golf-clubhouse-lunch"
         },
         {
-          time: "2:00–5:00 PM",
-          title: "Annual Planning by the Pool",
-          desc: "Three protected hours with no other plan: a shaded, quiet poolside spot after golf and lunch for our annual planning session, with swim and snack breaks at Aire/Aquabar whenever we want them.",
+          time: "from ~2:00 PM",
+          title: "Pool Recovery",
+          desc: "No plan after golf: swim-up drinks at Aire/Aquabar, a nap, and time to get ready for a special dinner at Sunset Beach.",
           image: PB.aireAquabar,
           fallback: "swim-up-pool-bar"
         },
         {
-          time: "~5:30 PM",
-          title: "Happy Hour: Whale Watching VIP Lounge",
-          desc: "Back to the Towers' private oceanfront lounge — the same perch as Thursday, for a drink as the sun starts to drop before dinner.",
+          time: "~5:15 PM",
+          title: "Shuttle to Sunset Beach",
+          desc: "Resort shuttle over to Pueblo Bonito Sunset Beach for dinner — too steep to walk between the properties.",
           image: PB.whaleWatchingLounge,
           fallback: "oceanfront-viewing-lounge"
         },
         {
           time: "Evening",
-          title: "Dinner: Peninsula",
-          desc: "Pacifica's adults-only dinner restaurant, right on the point — Baja regional seafood like local shrimp and Puerto Nuevo-style lobster, with ocean views from the terrace. Resort-elegant dress code.",
-          meta: "On property",
+          title: "Dinner: LaFrida at Sunset Beach",
+          desc: "The special one: AAA Four Diamond gourmet Mexican — moles, duck enchiladas, slow-cooked meats — on a candlelit terrace above the Pacific. 5:45 PM table for sunset, resort-elegant, 800 MXN per person surcharge.",
+          meta: "Surcharge",
           image: PB.peninsula,
           fallback: "baja-seafood-restaurant",
           link: { label: "Menu & info ↗", url: "https://www.pueblobonito.com/resorts/pacifica/pueblo-bonito-pacifica-restaurants" }
@@ -1186,21 +1186,21 @@ const TRIP_DATA = {
       intro: "A low-key morning, galleries and tacos in town, then steak with the game on.",
       stops: [
         {
-          time: "Morning",
-          title: "Lazy Morning at Pacifica",
-          desc: "No alarm today — pool time and a slow breakfast, then head into town late morning whenever we're ready.",
+          time: "8:30–11:00 AM",
+          title: "Annual Planning by the Pool",
+          desc: "A lazy morning with a purpose: coffee and breakfast, then a shaded, quiet poolside spot for our annual planning session before heading into town.",
           image: PB.poolBeach,
           fallback: "resort-pool-morning"
         },
         {
-          time: "Late morning",
+          time: "~11:15 AM",
           title: "Downtown Cabo San Lucas",
           desc: "Ride drops us at Plaza Amelia Wilkes (Madero / Hidalgo). Plaza and San Lucas church, Cobalto Pottery around the corner on Madero, Héctor Estrada gallery nearby (open 10 to 3 Saturdays), then a roughly 15-minute walk north to lunch. Marina boardwalk only if energy allows.",
           image: PB.marina,
           fallback: "cabo-marina-downtown"
         },
         {
-          time: "12:30 PM",
+          time: "1:00 PM",
           title: "Lunch: Los de Abajo Taquería",
           desc: "Kevin's pick in town — opens 12:30 on Saturdays and takes reservations.",
           meta: "Reservation to confirm"
@@ -1704,7 +1704,7 @@ function renderDay(day){
     details.className = "walk-map-details";
     details.innerHTML = '<summary>Downtown walking route map</summary>' +
       '<div id="downtown-walk-map"></div>' +
-      '<div class="walk-map-note">1 Plaza Amelia Wilkes drop-off → 2 San Lucas Church → 3 Héctor Estrada Gallery → 4 Cobalto Pottery → 5 Los de Abajo for 12:30 PM lunch. About 1.3 miles total; the last leg north is roughly 15 minutes.</div>';
+      '<div class="walk-map-note">1 Plaza Amelia Wilkes drop-off → 2 San Lucas Church → 3 Héctor Estrada Gallery → 4 Cobalto Pottery → 5 Los de Abajo for 1:00 PM lunch. About 1.3 miles total; the last leg north is roughly 15 minutes.</div>';
     panel.appendChild(details);
     details.addEventListener("toggle", () => { if (details.open) initDowntownWalkMap(); });
   }
