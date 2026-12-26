@@ -67,6 +67,11 @@
   button{ font-family: inherit; }
   img{ background: var(--dune); }
 
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--clay);
+    outline-offset: 2px;
+  }
+
   @media (prefers-reduced-motion: reduce){
     *{ animation-duration: .001ms !important; transition-duration: .001ms !important; }
   }
@@ -85,7 +90,6 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 62% center;
     display: block;
   }
 
@@ -460,33 +464,6 @@
     font-size: var(--body);
   }
 
-  .picks-bar{
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s2);
-    margin-top: var(--s4);
-  }
-  .pick-chip{
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--dune);
-    border-radius: var(--r-pill);
-    padding: 6px 12px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.05em;
-    color: var(--pacific);
-  }
-  .pick-chip.unset{
-    color: var(--faint);
-    font-style: italic;
-  }
-  .pick-chip .dot{
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--clay);
-  }
-
   /* ---------- Timeline ---------- */
   .timeline{
     position: relative;
@@ -581,134 +558,6 @@
     color: var(--pacific);
     text-decoration: none;
     border-bottom: 1px solid var(--shallows);
-  }
-
-  /* ---------- Decision cards ---------- */
-  .decision-prompt{
-    font-size: 14px;
-    color: var(--muted);
-    margin: 2px 0 var(--s4);
-  }
-  .option-scroll{
-    display: flex;
-    gap: var(--s3);
-    overflow-x: auto;
-    padding: 4px 4px 12px;
-    margin: 0 -4px;
-    -webkit-overflow-scrolling: touch;
-    scroll-snap-type: x proximity;
-  }
-  .option-card{
-    scroll-snap-align: start;
-    flex: 0 0 auto;
-    width: 226px;
-    background: var(--white);
-    border: 1px solid var(--hairline);
-    border-radius: var(--r-card);
-    overflow: hidden;
-    cursor: pointer;
-    text-align: left;
-    box-shadow: var(--shadow);
-    transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
-    font-family: inherit;
-    color: inherit;
-    padding: 0;
-    position: relative;
-  }
-  .option-card.selected{
-    border: 1.5px solid var(--clay);
-    background: var(--clay-tint);
-  }
-  .option-card-img-wrap{ position: relative; }
-  .option-card img{
-    width: 100%;
-    height: 130px;
-    object-fit: cover;
-    display: block;
-    background: var(--dune);
-  }
-  .option-zoom{
-    position: absolute;
-    bottom: 8px;
-    right: 8px;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: rgba(14,58,69,0.7);
-    color: var(--ivory);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 13px;
-    z-index: 2;
-  }
-  .option-badge{
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    background: var(--dune);
-    color: var(--pacific);
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    padding: 3px 8px;
-    border-radius: var(--r-pill);
-    z-index: 2;
-  }
-  .option-body{ padding: var(--s3) var(--s3) var(--s4); }
-  .option-name{
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 17px;
-    margin-bottom: var(--s1);
-  }
-  .option-blurb{
-    font-size: 13.5px;
-    color: var(--muted);
-    margin-bottom: var(--s2);
-  }
-  .option-detail{
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: var(--s2);
-    padding-top: var(--s2);
-    border-top: 1px solid var(--hairline);
-  }
-  .option-meta{
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.04em;
-    color: var(--shallows);
-    margin-bottom: var(--s1);
-  }
-  .option-select-hint{
-    margin-top: var(--s2);
-  }
-  .option-select-hint::before{
-    content: 'Tap to choose';
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--faint);
-    background: var(--dune);
-    padding: 3px 9px;
-    border-radius: var(--r-pill);
-  }
-  .option-card.selected .option-select-hint::before{
-    content: 'Our pick';
-    color: #fff;
-    background: var(--clay);
-  }
-  .option-link{
-    display: inline-block;
-    margin-top: 2px;
-    font-family: var(--font-ui);
-    font-size: 12.5px;
-    font-weight: 500;
-    color: var(--pacific);
   }
 
   /* ---------- Lightbox ---------- */
@@ -878,11 +727,6 @@
        Pueblo Bonito's own media CDN and a few other public sources.
        Every image has a graceful fallback: if a URL ever goes stale, it's
        swapped automatically for a stand-in stock photo so nothing breaks.
-     - For a "decision point" stop, edit/add/remove entries in `options`.
-       Each option needs: id (unique within that decision), name, blurb,
-       image, and optional meta/detail/link.
-     - `decision.default` (optional) pre-selects an option id the first
-       time the page loads on a device, but the picker can still change it.
    ====================================================================== */
 
 // Real photos, pulled from Pueblo Bonito's own media CDN and a few other
@@ -925,35 +769,6 @@ const PB = {
   solmarVideo: "assets/video/solmar-golf.mp4"
 };
 
-// The three bars we keep coming back to at Pacifica/Quivira — reused for
-// both the Thursday happy-hour pick and the Thursday/Friday nightcap pick.
-const PACIFICA_BARS = [
-  {
-    id: "peninsula-bar",
-    name: "Peninsula Bar",
-    blurb: "Pacifica's day-into-evening beach bar and lounge, right at the point.",
-    detail: "Tapas and DJ tunes outside by day, cocktails and live music inside as the sun goes down.",
-    image: PB.peninsulaBar,
-    fallback: "oceanfront-point-bar"
-  },
-  {
-    id: "refresca",
-    name: "Refresca Tequila Bar",
-    blurb: "A dedicated tequila & mezcal bar on property at Pacifica.",
-    detail: "An extensive agave-spirits list and tasting flights — the same spot as Saturday's tasting, if we want to go back for more.",
-    image: PB.refresca,
-    fallback: "tequila-mezcal-bar"
-  },
-  {
-    id: "partidos",
-    name: "Partidos",
-    blurb: "The resort's sports bar, next to the main lobby.",
-    detail: "Screens for the game and bar bites — a more casual scene than Peninsula Bar.",
-    image: PB.partidos,
-    fallback: "resort-sports-bar"
-  }
-];
-
 const TRIP_DATA = {
   hotel: {
     name: "Pueblo Bonito Pacifica Golf & Spa Resort",
@@ -977,25 +792,25 @@ const TRIP_DATA = {
     { label: "Dates", text: "Check-in Thursday 1/14, check-out Monday 1/18." }
   ],
   stayGallery: [
-    { image: PB.towersRoomBed, fallback: "hotel-king-bed-room", caption: "Towers Deluxe Ocean View — the room" },
-    { image: PB.towersBalcony, fallback: "hotel-balcony-seating", caption: "Our balcony, looking out over the pool" },
-    { image: PB.towersLounge, fallback: "hotel-vip-lounge", caption: "Exclusive Towers lounge" },
-    { image: PB.butlerService, fallback: "resort-butler-service", caption: "24-hour butler service" }
+    { image: PB.towersRoomBed, caption: "Towers Deluxe Ocean View — the room" },
+    { image: PB.towersBalcony, caption: "Our balcony, looking out over the pool" },
+    { image: PB.towersLounge, caption: "Exclusive Towers lounge" },
+    { image: PB.butlerService, caption: "24-hour butler service" }
   ],
 
   // Every restaurant/bar we might visit, for the "at a glance" directory.
   venues: [
-    { name: "Peninsula", tags: ["Restaurant", "Pacifica"], image: PB.peninsula, fallback: "baja-seafood-restaurant", text: "Pacifica's adults-only dinner restaurant — Baja regional seafood like San Carlos shrimp and Puerto Nuevo-style lobster, with ocean views from the terrace. Resort-elegant dress code, 6-10 PM.", link: { label: "Menu & info ↗", url: "https://www.pueblobonito.com/resorts/pacifica/pueblo-bonito-pacifica-restaurants" } },
-    { name: "Siempre", tags: ["Restaurant", "Pacifica"], image: PB.siempre, fallback: "international-ocean-view-restaurant", text: "International cuisine with distinctive Mexican flavors, in a circular, glass-walled dining room over the ocean. Also hosts the Sunday brunch.", link: { label: "Menu & info ↗", url: "https://www.pueblobonito.com/resorts/pacifica/pueblo-bonito-pacifica-restaurants" } },
-    { name: "Pescados", tags: ["Restaurant", "Pacifica"], image: PB.pescados, fallback: "resort-sushi-restaurant", text: "Pacifica's casually elegant sushi spot — sashimi, maki, and nigiri made with fresh-caught seafood.", link: { label: "Menu & info ↗", url: "https://www.pueblobonito.com/resorts/pacifica/pueblo-bonito-pacifica-restaurants" } },
-    { name: "Aire / Aquabar", tags: ["Bar", "Pacifica"], image: PB.aireAquabar, fallback: "swim-up-pool-bar", text: "Swim-up pool bar and regional bites — order a drink or a healthy snack without ever getting out of the water.", link: { label: "Menu & info ↗", url: "https://www.pueblobonito.com/resorts/pacifica/pueblo-bonito-pacifica-restaurants" } },
-    { name: "Peninsula Bar", tags: ["Bar", "Pacifica"], image: PB.peninsulaBar, fallback: "oceanfront-point-bar", text: "Pacifica's day-into-evening beach bar and lounge, right at the point — tapas and DJ tunes outside by day, cocktails and live music inside as the sun goes down.", link: { label: "Menu & info ↗", url: "https://www.pueblobonito.com/resorts/pacifica/pueblo-bonito-pacifica-restaurants" } },
-    { name: "Partidos", tags: ["Bar"], image: PB.partidos, fallback: "resort-sports-bar", text: "The resort's sports bar, next to the main lobby — screens, bar bites, casual energy.", link: { label: "Menu & info ↗", url: "https://www.pueblobonito.com/resorts/pacifica/pueblo-bonito-pacifica-restaurants" } },
-    { name: "Quivira Steakhouse", tags: ["Restaurant", "Quivira"], image: PB.quiviraSteakhouse, fallback: "golf-course-steakhouse", text: "A proper steakhouse at Quivira, with indoor and outdoor seating overlooking the golf course and ocean. One surcharge meal worth dressing up for.", link: { label: "Menu & info ↗", url: "https://www.quiviraloscabos.com/golf/quivira-steakhouse-club-house" } },
-    { name: "Quivira Clubhouse & Market", tags: ["Restaurant", "Quivira"], image: PB.quiviraClubhouse, fallback: "golf-clubhouse", text: "Coffee and pastries at The Market, tuna sliders and fish tacos at the Clubhouse — the go-to coffee and lunch stop for golf days, with sweeping coastline views.", link: { label: "Menu & info ↗", url: "https://www.quiviraloscabos.com/golf/quivira-steakhouse-club-house" } },
-    { name: "Refresca Tequila Bar", tags: ["Bar", "Pacifica"], image: PB.refresca, fallback: "tequila-mezcal-bar", text: "A dedicated tequila & mezcal bar with an extensive agave-spirits selection and tasting flights for going beyond the margarita.", link: { label: "Menu & info ↗", url: "https://www.pueblobonito.com/resorts/pacifica/pueblo-bonito-pacifica-restaurants" } },
-    { name: "The After", tags: ["Bar", "Quivira"], image: PB.theAfter, fallback: "sports-bar-tvs", text: "Quivira's sports bar — ten TVs, satellite sports, and classic American pub fare with a Mexican twist. Open late on Saturdays.", link: { label: "Menu & info ↗", url: "https://www.quiviraloscabos.com/blog/the-after-at-quivira-cabos-top-sports-bar" } },
-    { name: "La Frida", tags: ["Restaurant", "Sunset Beach"], image: PB.laFrida, fallback: "sister-resort-restaurant", text: "Sunset Beach's AAA Four Diamond signature restaurant, a 5-minute shuttle away — a distinctive take on Mexican cuisine, still all-inclusive.", link: { label: "Menu & info ↗", url: "https://www.pueblobonito.com/resorts/sunset-beach/pueblo-bonito-sunset-beach-restaurants" } }
+    { name: "Peninsula", tags: ["Restaurant", "Pacifica"], image: PB.peninsula, text: "Pacifica's adults-only dinner restaurant — Baja regional seafood like San Carlos shrimp and Puerto Nuevo-style lobster, with ocean views from the terrace. Resort-elegant dress code, 6-10 PM.", link: { label: "Menu & info ↗", url: "https://www.pueblobonito.com/resorts/pacifica/pueblo-bonito-pacifica-restaurants" } },
+    { name: "Siempre", tags: ["Restaurant", "Pacifica"], image: PB.siempre, text: "International cuisine with distinctive Mexican flavors, in a circular, glass-walled dining room over the ocean. Also hosts the Sunday brunch.", link: { label: "Menu & info ↗", url: "https://www.pueblobonito.com/resorts/pacifica/pueblo-bonito-pacifica-restaurants" } },
+    { name: "Pescados", tags: ["Restaurant", "Pacifica"], image: PB.pescados, text: "Pacifica's casually elegant sushi spot — sashimi, maki, and nigiri made with fresh-caught seafood.", link: { label: "Menu & info ↗", url: "https://www.pueblobonito.com/resorts/pacifica/pueblo-bonito-pacifica-restaurants" } },
+    { name: "Aire / Aquabar", tags: ["Bar", "Pacifica"], image: PB.aireAquabar, text: "Swim-up pool bar and regional bites — order a drink or a healthy snack without ever getting out of the water.", link: { label: "Menu & info ↗", url: "https://www.pueblobonito.com/resorts/pacifica/pueblo-bonito-pacifica-restaurants" } },
+    { name: "Peninsula Bar", tags: ["Bar", "Pacifica"], image: PB.peninsulaBar, text: "Pacifica's day-into-evening beach bar and lounge, right at the point — tapas and DJ tunes outside by day, cocktails and live music inside as the sun goes down.", link: { label: "Menu & info ↗", url: "https://www.pueblobonito.com/resorts/pacifica/pueblo-bonito-pacifica-restaurants" } },
+    { name: "Partidos", tags: ["Bar"], image: PB.partidos, text: "The resort's sports bar, next to the main lobby — screens, bar bites, casual energy.", link: { label: "Menu & info ↗", url: "https://www.pueblobonito.com/resorts/pacifica/pueblo-bonito-pacifica-restaurants" } },
+    { name: "Quivira Steakhouse", tags: ["Restaurant", "Quivira"], image: PB.quiviraSteakhouse, text: "A proper steakhouse at Quivira, with indoor and outdoor seating overlooking the golf course and ocean. One surcharge meal worth dressing up for.", link: { label: "Menu & info ↗", url: "https://www.quiviraloscabos.com/golf/quivira-steakhouse-club-house" } },
+    { name: "Quivira Clubhouse & Market", tags: ["Restaurant", "Quivira"], image: PB.quiviraClubhouse, text: "Coffee and pastries at The Market, tuna sliders and fish tacos at the Clubhouse — the go-to coffee and lunch stop for golf days, with sweeping coastline views.", link: { label: "Menu & info ↗", url: "https://www.quiviraloscabos.com/golf/quivira-steakhouse-club-house" } },
+    { name: "Refresca Tequila Bar", tags: ["Bar", "Pacifica"], image: PB.refresca, text: "A dedicated tequila & mezcal bar with an extensive agave-spirits selection and tasting flights for going beyond the margarita.", link: { label: "Menu & info ↗", url: "https://www.pueblobonito.com/resorts/pacifica/pueblo-bonito-pacifica-restaurants" } },
+    { name: "The After", tags: ["Bar", "Quivira"], image: PB.theAfter, text: "Quivira's sports bar — ten TVs, satellite sports, and classic American pub fare with a Mexican twist. Open late on Saturdays.", link: { label: "Menu & info ↗", url: "https://www.quiviraloscabos.com/blog/the-after-at-quivira-cabos-top-sports-bar" } },
+    { name: "La Frida", tags: ["Restaurant", "Sunset Beach"], image: PB.laFrida, text: "Sunset Beach's AAA Four Diamond signature restaurant, a 5-minute shuttle away — a distinctive take on Mexican cuisine, still all-inclusive.", link: { label: "Menu & info ↗", url: "https://www.pueblobonito.com/resorts/sunset-beach/pueblo-bonito-sunset-beach-restaurants" } }
   ],
 
   orientation: [
@@ -1055,7 +870,6 @@ const TRIP_DATA = {
           title: "Check-in at Pacifica",
           desc: "Our butler meets us at the door, checks us in, and helps unpack while we get our first look around.",
           image: PB.checkIn,
-          fallback: "hotel-lobby-checkin",
           tag: "Butler service"
         },
         {
@@ -1063,14 +877,12 @@ const TRIP_DATA = {
           title: "Walk the Property",
           desc: "A slow lap of Pacifica — pools, beach paths, the restaurants we'll be picking between all weekend, and the cliffside walkway the resort is known for.",
           image: PB.resortWide,
-          fallback: "cabo-resort-grounds"
         },
         {
           time: "~5:30 PM",
           title: "Happy Hour: Whale Watching VIP Lounge",
           desc: "A private oceanfront lounge built for scanning the horizon during whale season — the resort's own perch for watching migrating whales, drink in hand, as the sun starts to drop.",
           image: PB.whaleWatchingLounge,
-          fallback: "oceanfront-viewing-lounge"
         },
         {
           time: "6:00–7:30 PM",
@@ -1078,7 +890,6 @@ const TRIP_DATA = {
           desc: "A live-fire chef's table on the Peninsula Garden & Beach. A three-course dinner with the chefs cooking meats and seafood right in front of you over open flame. Wine is included, capped off with a signature flamed coffee — and in winter, you might catch whales breaching offshore during dinner.",
           meta: "900 MXN/person · all-inclusive",
           image: PB.chefOnFire,
-          fallback: "chef-on-fire-live-cooking",
           link: { label: "Resort dining info ↗", url: "https://www.pueblobonito.com/resorts/pacifica/pueblo-bonito-pacifica-restaurants" }
         },
         {
@@ -1086,7 +897,6 @@ const TRIP_DATA = {
           title: "Nightcap: Peninsula Bar",
           desc: "Pacifica's day-into-evening beach bar and lounge, right at the point — cocktails and live music inside as the sun goes down.",
           image: PB.peninsulaBar,
-          fallback: "oceanfront-point-bar",
           link: { label: "Menu & info ↗", url: "https://www.pueblobonito.com/resorts/pacifica/pueblo-bonito-pacifica-restaurants" }
         }
       ]
@@ -1099,7 +909,7 @@ const TRIP_DATA = {
       dateISO: "2027-01-15",
       title: "Golf at Quivira",
       dateLabel: "Friday, January 15",
-      intro: "An early tee time at one of Cabo's most dramatic courses, then pool time and an open dinner choice.",
+      intro: "An early tee time at one of Cabo's most dramatic courses, then a poolside work block before dinner at LaFrida.",
       stops: [
         {
           time: "~7:05 AM",
@@ -1111,7 +921,6 @@ const TRIP_DATA = {
           title: "Coffee at the Market",
           desc: "A coffee and a light bite at The Market at Quivira before warm-up.",
           image: PB.quiviraMarket,
-          fallback: "golf-market-coffee"
         },
         {
           time: "7:15–7:50 AM",
@@ -1124,7 +933,6 @@ const TRIP_DATA = {
           desc: "Jack Nicklaus's Signature design carved into the cliffs above the Pacific — several holes play right along the edge of the bluff, with the ocean in view almost the entire round. Both playing 18 holes.",
           meta: "Confirmed in the Pueblo Bonito app · Fri 8:00 AM · 2 players",
           video: PB.quiviraVideo,
-          fallback: "quivira-golf-course-cliffside",
           link: { label: "Course info ↗", url: "https://www.quiviraloscabos.com/golf" },
           cal: { start: "2027-01-15T08:00:00-07:00", end: "2027-01-15T12:30:00-07:00", location: "Quivira Golf Club, Cabo San Lucas" }
         },
@@ -1133,28 +941,24 @@ const TRIP_DATA = {
           title: "Off the Course",
           desc: "About a 4.5 hour round, so we should be wrapping up right around lunchtime. Quivira's cliffside comfort stations along the way are worth a slow-down moment even if we're not stopping — sunset-colored views straight down the coast.",
           image: PB.quiviraComfortStation,
-          fallback: "cliffside-golf-rest-stop"
         },
         {
           time: "12:30–1:30 PM",
           title: "Lunch",
           desc: "Back at the Quivira Clubhouse to refuel before heading to the pool.",
           image: PB.quiviraClubhouseLunch,
-          fallback: "golf-clubhouse-lunch"
         },
         {
           time: "2:00–5:00 PM",
           title: "Annual Planning by the Pool",
           desc: "Three protected hours with no other plan: a shaded, quiet poolside spot after golf and lunch for our annual planning session, with swim and snack breaks at Aire/Aquabar. Anything unfinished spills over to Saturday morning.",
           image: PB.aireAquabar,
-          fallback: "swim-up-pool-bar"
         },
         {
           time: "~6:30 PM",
           title: "Shuttle to Sunset Beach",
           desc: "Resort shuttle over to Pueblo Bonito Sunset Beach for dinner — too steep to walk between the properties.",
           image: PB.whaleWatchingLounge,
-          fallback: "oceanfront-viewing-lounge"
         },
         {
           time: "Evening",
@@ -1162,7 +966,6 @@ const TRIP_DATA = {
           desc: "The special one: AAA Four Diamond gourmet Mexican — moles, duck enchiladas, slow-cooked meats — on a candlelit terrace above the Pacific. 7:00 PM table, resort-elegant, 800 MXN per person surcharge.",
           meta: "Surcharge",
           image: PB.peninsula,
-          fallback: "baja-seafood-restaurant",
           link: { label: "Menu & info ↗", url: "https://www.pueblobonito.com/resorts/pacifica/pueblo-bonito-pacifica-restaurants" }
         },
         {
@@ -1170,7 +973,6 @@ const TRIP_DATA = {
           title: "Nightcap: Refresca Tequila Bar",
           desc: "A dedicated tequila & mezcal bar on property at Pacifica — an extensive agave-spirits list and tasting flights, a nightcap if we still have energy after dinner.",
           image: PB.refresca,
-          fallback: "tequila-mezcal-bar",
           link: { label: "Menu & info ↗", url: "https://www.pueblobonito.com/resorts/pacifica/pueblo-bonito-pacifica-restaurants" }
         }
       ]
@@ -1190,14 +992,12 @@ const TRIP_DATA = {
           title: "Lazy Morning / Planning Spillover",
           desc: "No alarm. Coffee, slow breakfast, pool — and finish any annual-planning spillover from Friday before heading into town around 11:15.",
           image: PB.poolBeach,
-          fallback: "resort-pool-morning"
         },
         {
           time: "~11:15 AM",
           title: "Downtown Cabo San Lucas",
           desc: "Ride drops us at Plaza Amelia Wilkes (Madero / Hidalgo). Plaza and San Lucas church, Cobalto Pottery around the corner on Madero, Héctor Estrada gallery nearby (open 10 to 3 Saturdays), then a roughly 15-minute walk north to lunch. Marina boardwalk only if energy allows.",
           image: PB.marina,
-          fallback: "cabo-marina-downtown"
         },
         {
           time: "1:00 PM",
@@ -1210,14 +1010,12 @@ const TRIP_DATA = {
           title: "Medano Beach",
           desc: "About a 25-minute boardwalk walk from lunch to Mango Deck on Medano Beach for a drink with our feet in the sand, then an Uber back to Pacifica.",
           image: PB.medano,
-          fallback: "medano-beach-cabo"
         },
         {
           time: "6:00 PM",
           title: "NFL Wild Card: The After",
           desc: "NFL Wild Card Saturday: kickoffs 2:30 PM and 6:00 PM Cabo time. The After opens 6:00 PM Saturdays (11:00 AM Sundays), so an early game means Partidos at Pacifica or the room; a 6:00 PM game may pivot dinner here for the TVs, or earlier/later. Otherwise happy hour before steakhouse dinner.",
           image: PB.theAfter,
-          fallback: "sports-bar-tvs",
           link: { label: "Menu & info ↗", url: "https://www.quiviraloscabos.com/blog/the-after-at-quivira-cabos-top-sports-bar" }
         },
         {
@@ -1225,7 +1023,6 @@ const TRIP_DATA = {
           title: "Dinner: Quivira Steakhouse",
           desc: "A proper steakhouse with indoor and outdoor seating overlooking the golf course and ocean — the one meal this trip with a surcharge, but a nice excuse to dress up a little.",
           image: PB.quiviraSteakhouse,
-          fallback: "golf-course-steakhouse",
           tag: "Surcharge",
           link: { label: "Menu & info ↗", url: "https://www.quiviraloscabos.com/golf/quivira-steakhouse-club-house" }
         },
@@ -1235,7 +1032,6 @@ const TRIP_DATA = {
           desc: "Back to Quivira's sports bar if the games are still going — optional, only if we're not ready to call it a night.",
           meta: "Optional",
           image: PB.theAfter,
-          fallback: "sports-bar-tvs",
           link: { label: "Menu & info ↗", url: "https://www.quiviraloscabos.com/blog/the-after-at-quivira-cabos-top-sports-bar" }
         }
       ]
@@ -1248,7 +1044,7 @@ const TRIP_DATA = {
       dateISO: "2027-01-17",
       title: "Golf at Solmar",
       dateLabel: "Sunday, January 17",
-      intro: "An early tee time further down the coast, then pool time and a sunset dinner close to home.",
+      intro: "An early tee time further down the coast, then pool time before sunset drinks at AlCielo, 17 minutes away.",
       stops: [
         {
           time: "~6:45 AM",
@@ -1261,7 +1057,6 @@ const TRIP_DATA = {
           desc: "Greg Norman's 2020 design, cut into windswept coastal dunes with ocean views from every hole — including an island-green par 3. Both playing 18 holes.",
           meta: "Confirmed · Booking #VX4470153P",
           video: PB.solmarVideo,
-          fallback: "solmar-golf-links-dunes-ocean",
           link: { label: "Course info ↗", url: "https://www.solmargolf.com/" },
           cal: { start: "2027-01-17T07:52:00-07:00", end: "2027-01-17T12:30:00-07:00", location: "Solmar Golf Links, Cabo San Lucas" }
         },
@@ -1275,13 +1070,11 @@ const TRIP_DATA = {
           title: "Pool & Beach at Pacifica",
           desc: "Pool time, with NFL Wild Card Sunday kickoffs at 11:00 AM, 2:30 PM and 6:15 PM Cabo time. If our game is the 2:30 window, watch the first half and still leave 5:05 for AlCielo; a 6:15 kickoff would mean rethinking the sunset plan.",
           image: PB.poolBeach,
-          fallback: "adults-only-resort-pool"
         },
         {
           time: "Evening",
           title: "Sunset at AlCielo",
           desc: "Booked: 5:30 PM reservation for 2 at AlCielo, the mountaintop bar at Waldorf Astoria Los Cabos Pedregal — Kevin's pick. Sunset is 5:56 PM; leave Pacifica around 5:05 PM for the 17-minute drive. Tapas and cocktails with Pacific and Sea of Cortez views. Siempre on property is the fallback if golf wipes us out.",
-          fallback: "mountaintop-sunset-bar",
           tag: "Booked",
           link: { label: "AlCielo info ↗", url: "https://www.waldorfastorialoscabospedregal.com/culinary/alcielo/" }
         }
@@ -1325,38 +1118,16 @@ const TRIP_DATA = {
 };
 
 /* ======================================================================
-   App logic — rendering, localStorage persistence, lightbox, swipe
+   App logic — rendering, lightbox, swipe
    ====================================================================== */
 
-const STORAGE_KEY = "cabo-trip-selections";
-
-function loadSelections(){
-  try{
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-  }catch(e){
-    return {};
-  }
-}
-
-function saveSelection(decisionId, optionId){
-  const selections = loadSelections();
-  selections[decisionId] = optionId;
-  try{
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(selections));
-  }catch(e){ /* localStorage unavailable — selection just won't persist */ }
-}
-
-function findOption(decisionStop, optionId){
-  return decisionStop.options.find(o => o.id === optionId) || null;
-}
 
 // Builds an <img> tag that falls back to a stock photo if the real URL
 // ever fails to load (broken link, hotlink-blocked, etc). onerror is
 // cleared after firing once so a failing fallback can't loop forever.
 // The fallback is a plain neutral placeholder rather than a random stock
 // photo — an unrelated (but real-looking) photo silently taking a broken
-// link's place reads as a bug, not a placeholder. `fallbackSeed` is kept
-// on each data entry for future use but no longer drives the fallback.
+// link's place reads as a bug, not a placeholder.
 const PLACEHOLDER_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 450">' +
   '<rect width="700" height="450" fill="#EFE4D2"/>' +
@@ -1366,24 +1137,14 @@ const PLACEHOLDER_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent
   '<path d="M303 175 L317 152 L383 152 L397 175"/>' +
   '</g></svg>'
 );
-// `eager`: option-card thumbnails live inside horizontally-scrolling
-// carousels. Native loading="lazy" for images that start off-screen in a
-// *horizontal* scroller is much less battle-tested than vertical-scroll
-// lazy loading, and iOS Safari in particular can fail to recompute the
-// object-fit: cover crop once such an image finally decodes — the image
-// renders at its natural size, top-anchored, leaving whitespace below the
-// fixed-height box instead of filling it. Cards visible on initial load
-// never hit this path (no lazy delay), which is why only the cards you
-// had to scroll to reach were affected. Loading these eagerly sidesteps
-// the bug entirely.
 // Escapes text for use inside a plain double-quoted HTML attribute (not a
 // JS string literal in an inline handler — see the note on lightboxAttrs).
 function escAttr(s){
   return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 }
 
-function mediaImg(src, alt, fallbackSeed, className, extra, eager){
-  return '<img class="' + (className || "") + '" src="' + src + '" alt="' + escAttr(alt) + '" loading="' + (eager ? "eager" : "lazy") + '" ' +
+function mediaImg(src, alt, className, extra){
+  return '<img class="' + (className || "") + '" src="' + src + '" alt="' + escAttr(alt) + '" loading="lazy" ' +
     (extra || "") +
     ' onerror="this.onerror=null;this.src=\'' + PLACEHOLDER_IMG + '\';">';
 }
@@ -1506,7 +1267,7 @@ function renderStay(){
   ).join("");
 
   document.getElementById("stay-gallery").innerHTML = TRIP_DATA.stayGallery.map(g => {
-    const imgHtml = mediaImg(g.image, g.caption, g.fallback, "", lightboxAttrs(g.image, g.caption));
+    const imgHtml = mediaImg(g.image, g.caption, "", lightboxAttrs(g.image, g.caption));
     return '<figure>' + imgHtml + '<figcaption>' + g.caption + '</figcaption></figure>';
   }).join("");
 }
@@ -1514,7 +1275,7 @@ function renderStay(){
 function renderVenues(){
   const grid = document.getElementById("venue-grid");
   grid.innerHTML = TRIP_DATA.venues.map(v => {
-    const imgHtml = mediaImg(v.image, v.name, v.fallback, "", lightboxAttrs(v.image, v.name, v.text));
+    const imgHtml = mediaImg(v.image, v.name, "", lightboxAttrs(v.image, v.name, v.text));
     const linkHtml = v.link ? '<div class="stop-links"><a class="stop-link" href="' + v.link.url + '" target="_blank" rel="noopener noreferrer">' + v.link.label + '</a></div>' : "";
     return '<div class="venue-card">' + imgHtml +
       '<div class="venue-card-body"><div class="venue-meta">' + v.tags.join(" · ") + '</div>' +
@@ -1564,9 +1325,6 @@ function renderSiteNav(){
 }
 
 // Highlights whichever section/day is currently in view as the page scrolls.
-// Day panels get recreated on every re-render (a new pick, etc.), so this is
-// re-run each time rather than once — a stale observer would only ever
-// watch the old, now-detached nodes.
 let scrollSpyObserver = null;
 function setupScrollSpy(){
   if (scrollSpyObserver) scrollSpyObserver.disconnect();
@@ -1589,99 +1347,36 @@ function setupScrollSpy(){
 
 function stopElement(stop, dateISO){
   const el = document.createElement("div");
-  el.className = "stop" + (stop.type === "decision" ? " decision" : "");
+  el.className = "stop";
 
-  if (stop.type === "decision"){
-    el.innerHTML = renderDecisionStop(stop);
-  } else {
-    let mediaHtml = "";
-    if (stop.video){
-      mediaHtml = '<video class="stop-media lazy-autoplay-video" src="' + stop.video + '" loop muted playsinline webkit-playsinline preload="metadata" controls></video>';
-    } else if (stop.image){
-      mediaHtml = mediaImg(stop.image, stop.title, stop.fallback, "stop-media",
-        lightboxAttrs(stop.image, stop.title, stop.desc));
-    }
-    const badges = [];
-    if (stop.meta) badges.push('<span class="stop-tag">' + stop.meta + '</span>');
-    if (stop.tag) badges.push('<span class="stop-tag' + (stop.tag === "Surcharge" ? " surcharge" : "") + '">' + stop.tag + '</span>');
-
-    const links = [];
-    if (stop.link) links.push('<a class="stop-link" href="' + stop.link.url + '" target="_blank" rel="noopener noreferrer">' + stop.link.label + '</a>');
-    const calUrl = calLinkForStop(dateISO, stop);
-    if (calUrl) links.push('<a class="stop-link" href="' + calUrl + '" target="_blank" rel="noopener noreferrer">+ Add to Calendar</a>');
-
-    el.innerHTML =
-      '<details class="stop-details"><summary class="stop-summary">' +
-      '<span class="stop-time">' + stop.time + '</span>' +
-      '<span class="stop-title">' + stop.title + '</span>' +
-      '<span class="stop-chevron">›</span></summary>' +
-      '<div class="stop-body">' + mediaHtml +
-      '<div class="stop-desc">' + stop.desc + '</div>' +
-      (badges.length ? '<div class="stop-badges">' + badges.join("") + '</div>' : '') +
-      (links.length ? '<div class="stop-links">' + links.join("") + '</div>' : '') +
-      '</div></details>';
+  let mediaHtml = "";
+  if (stop.video){
+    mediaHtml = '<video class="stop-media lazy-autoplay-video" src="' + stop.video + '" loop muted playsinline webkit-playsinline preload="metadata" controls></video>';
+  } else if (stop.image){
+    mediaHtml = mediaImg(stop.image, stop.title, "stop-media",
+      lightboxAttrs(stop.image, stop.title, stop.desc));
   }
+  const badges = [];
+  if (stop.meta) badges.push('<span class="stop-tag">' + stop.meta + '</span>');
+  if (stop.tag) badges.push('<span class="stop-tag' + (stop.tag === "Surcharge" ? " surcharge" : "") + '">' + stop.tag + '</span>');
+
+  const links = [];
+  if (stop.link) links.push('<a class="stop-link" href="' + stop.link.url + '" target="_blank" rel="noopener noreferrer">' + stop.link.label + '</a>');
+  const calUrl = calLinkForStop(dateISO, stop);
+  if (calUrl) links.push('<a class="stop-link" href="' + calUrl + '" target="_blank" rel="noopener noreferrer">+ Add to Calendar</a>');
+
+  el.innerHTML =
+    '<details class="stop-details"><summary class="stop-summary">' +
+    '<span class="stop-time">' + stop.time + '</span>' +
+    '<span class="stop-title">' + stop.title + '</span>' +
+    '<span class="stop-chevron">›</span></summary>' +
+    '<div class="stop-body">' + mediaHtml +
+    '<div class="stop-desc">' + stop.desc + '</div>' +
+    (badges.length ? '<div class="stop-badges">' + badges.join("") + '</div>' : '') +
+    (links.length ? '<div class="stop-links">' + links.join("") + '</div>' : '') +
+    '</div></details>';
 
   return el;
-}
-
-function renderDecisionStop(stop){
-  const selections = loadSelections();
-  const pickedId = selections[stop.id];
-  const picked = pickedId ? findOption(stop, pickedId) : null;
-
-  let html = '<details class="stop-details"><summary class="stop-summary">' +
-    '<span class="stop-time">' + stop.time + '</span>' +
-    '<span class="stop-title">' + stop.title +
-    (picked ? ' — <span class="picked">' + picked.name + '</span>' : '') +
-    '</span><span class="stop-chevron">›</span></summary><div class="stop-body">';
-  html += '<div class="decision-prompt">' + stop.prompt + '</div>';
-  html += '<div class="option-scroll" data-decision-id="' + stop.id + '">';
-
-  stop.options.forEach(opt => {
-    const isSelected = pickedId === opt.id;
-    const isRecommended = stop.default === opt.id && !pickedId;
-    const isRecommendedAndPicked = stop.default === opt.id && isSelected;
-    html += '<button class="option-card' + (isSelected ? ' selected' : '') + '" data-option-id="' + opt.id + '" data-decision-id="' + stop.id + '">';
-    html += '<div class="option-card-img-wrap">';
-    if (isRecommended || isRecommendedAndPicked){
-      html += '<div class="option-badge recommended">Recommended</div>';
-    }
-    const optDesc = (opt.blurb || "") + (opt.detail ? " " + opt.detail : "");
-    html += '<div class="option-zoom" ' + lightboxAttrs(opt.image, opt.name, optDesc) + '>&#128269;</div>';
-    html += mediaImg(opt.image, opt.name, opt.fallback, "", "", true);
-    html += '</div>';
-    html += '<div class="option-body">';
-    html += '<div class="option-name">' + opt.name + '</div>';
-    html += '<div class="option-blurb">' + opt.blurb + '</div>';
-    if (opt.detail) html += '<div class="option-detail">' + opt.detail + '</div>';
-    if (opt.meta) html += '<div class="option-meta">' + opt.meta + '</div>';
-    if (opt.link) html += '<a class="option-link" href="' + opt.link.url + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">' + opt.link.label + '</a><br>';
-    html += '<div class="option-select-hint"></div>';
-    html += '</div></button>';
-  });
-
-  html += '</div></div></details>';
-  return html;
-}
-
-function decisionStopsForDay(day){
-  return day.stops.filter(s => s.type === "decision");
-}
-
-function renderPicksBar(day){
-  const decisions = decisionStopsForDay(day);
-  if (!decisions.length) return "";
-  const selections = loadSelections();
-  const chips = decisions.map(d => {
-    const pickedId = selections[d.id];
-    const picked = pickedId ? findOption(d, pickedId) : null;
-    if (picked){
-      return '<span class="pick-chip"><span class="dot"></span>' + d.title + ': ' + picked.name + '</span>';
-    }
-    return '<span class="pick-chip unset">' + d.title + ' — not picked yet</span>';
-  }).join("");
-  return '<div class="picks-bar">' + chips + '</div>';
 }
 
 function renderDay(day){
@@ -1691,8 +1386,7 @@ function renderDay(day){
 
   panel.innerHTML =
     '<div class="section-header"><h2 class="day-title"><span class="day-date">' + day.dateLabel + '</span>' + day.title + '</h2></div>' +
-    '<p class="day-intro">' + day.intro + '</p>' +
-    renderPicksBar(day);
+    '<p class="day-intro">' + day.intro + '</p>';
 
   const timeline = document.createElement("div");
   timeline.className = "timeline";
@@ -1748,32 +1442,14 @@ function renderAllDays(){
   TRIP_DATA.days.forEach(day => {
     container.appendChild(renderDay(day));
   });
-  attachOptionListeners();
-  // Day panels were just recreated, so the scroll-spy observer (which
-  // holds references to the old, now-detached nodes) needs to re-attach,
-  // and the freshly-recreated golf videos need their lazy-autoplay watcher back.
   setupScrollSpy();
   setupLazyVideoAutoplay();
-}
-
-function attachOptionListeners(){
-  document.querySelectorAll(".option-card").forEach(card => {
-    card.addEventListener("click", (e) => {
-      // let the zoom icon and preview link handle their own clicks
-      if (e.target.closest(".option-zoom") || e.target.closest(".option-link")) return;
-      const decisionId = card.dataset.decisionId;
-      const optionId = card.dataset.optionId;
-      saveSelection(decisionId, optionId);
-      renderAllDays();
-    });
-  });
 }
 
 // Golf videos autoplay only once scrolled into view, not the instant the
 // page loads — otherwise a video is half over by the time someone actually
 // scrolls down to it. IntersectionObserver starts/pauses playback as each
-// one crosses the viewport; disconnecting and re-observing on every render
-// (day panels get recreated on a pick) mirrors setupScrollSpy() below.
+// one crosses the viewport.
 let videoAutoplayObserver = null;
 function setupLazyVideoAutoplay(){
   if (videoAutoplayObserver) videoAutoplayObserver.disconnect();
